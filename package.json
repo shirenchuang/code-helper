@@ -1,0 +1,61 @@
+{
+  "name": "code-helper",
+  "version": "0.1.0",
+  "description": "Code Helper - A unified tool to manage your Claude Code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shirenchuang/code-helper.git"
+  },
+  "author": "shirenchuang",
+  "module": "dist/index.js",
+  "typings": "dist/index.d.ts",
+  "bin": {
+    "ch": "./bin/code-helper.js",
+    "maco": "./bin/code-helper.js",
+    "code-helper": "./bin/code-helper.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "LEGAL.md"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "build:watch": "tsup --watch",
+    "dev": "tsup --watch",
+    "lint": "eslint src --ext .ts",
+    "test": "jest",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@babel/runtime": "^7.18.0",
+    "boxen": "^5.1.2",
+    "chalk": "^4.1.2",
+    "execa": "^5.1.1",
+    "figlet": "^1.7.0",
+    "inquirer": "^8.2.6",
+    "ora": "^5.4.1"
+  },
+  "devDependencies": {
+    "@types/figlet": "^1.5.8",
+    "@types/inquirer": "^8.2.10",
+    "@types/node": "^20.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "claude",
+    "claude-code",
+    "mcp",
+    "ai",
+    "cli",
+    "tools"
+  ],
+  "license": "MIT"
+}

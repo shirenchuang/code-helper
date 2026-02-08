@@ -1,0 +1,53 @@
+{
+  "version": "1.0.0",
+  "updated_at": "2026-02-08T00:00:00.000Z",
+  "mcpServers": [
+    {
+      "id": "context7",
+      "name": "Context7",
+      "description": "Get real-time documentation and code examples for popular libraries like React, Next.js, Node.js",
+      "usage": "Query the latest API docs, usage examples and best practices for any library in Claude. Example: 'How to use Next.js 14 Server Actions?', 'React useEffect latest usage'.",
+      "transport": "http",
+      "url": "https://mcp.context7.com/mcp",
+      "headers": {
+        "CONTEXT7_API_KEY": "${CONTEXT7_API_KEY}"
+      },
+      "requiredEnv": ["CONTEXT7_API_KEY"],
+      "apiKeyUrl": "https://context7.com/dashboard",
+      "category": "builtin",
+      "recommended": true,
+      "source": "local"
+    },
+    {
+      "id": "filesystem",
+      "name": "Filesystem",
+      "description": "Access and manage local filesystem operations",
+      "usage": "Read, write, and manage files and directories on your local system.",
+      "transport": "stdio",
+      "package": "@modelcontextprotocol/server-filesystem",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/path/to/allowed/directory"],
+      "category": "builtin",
+      "recommended": true,
+      "source": "local"
+    },
+    {
+      "id": "github",
+      "name": "GitHub",
+      "description": "Interact with GitHub repositories, issues, and pull requests",
+      "usage": "Create issues, manage PRs, search repositories, and more through the GitHub API.",
+      "transport": "stdio",
+      "package": "@modelcontextprotocol/server-github",
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-github"],
+      "requiredEnv": ["GITHUB_PERSONAL_ACCESS_TOKEN"],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "${GITHUB_PERSONAL_ACCESS_TOKEN}"
+      },
+      "apiKeyUrl": "https://github.com/settings/tokens",
+      "category": "builtin",
+      "recommended": true,
+      "source": "local"
+    }
+  ]
+}

@@ -15,6 +15,14 @@ import {
   theme,
 } from '../ui';
 import { readClaudeSettings, writeClaudeSettings } from '../utils/config';
+import {
+  PermissionLevel,
+  PERMISSION_DESCRIPTIONS,
+  getCurrentPermissionLevel,
+  applyPermissionLevel,
+  getPermissionLevelName,
+  getPermissionLevelDescription,
+} from '../utils/permissions';
 
 // 配置文件路径
 const SETTINGS_FILE = path.join(os.homedir(), '.claude', 'settings.json');
@@ -24,6 +32,7 @@ const SETTINGS_FILE = path.join(os.homedir(), '.claude', 'settings.json');
  */
 enum SettingsChoice {
   BASIC = 'basic',
+  PERMISSIONS = 'permissions',
   VIEW_CONFIG = 'view_config',
   BACK = 'back',
   EXIT = 'exit',
@@ -77,6 +86,10 @@ export async function showSettingsMenu(): Promise<void> {
             value: SettingsChoice.BASIC,
           },
           {
+            name: `权限配置`,
+            value: SettingsChoice.PERMISSIONS,
+          },
+          {
             name: `查看配置文件`,
             value: SettingsChoice.VIEW_CONFIG,
           },
@@ -96,6 +109,9 @@ export async function showSettingsMenu(): Promise<void> {
     switch (choice) {
       case SettingsChoice.BASIC:
         await showBasicSettings();
+        break;
+      case SettingsChoice.PERMISSIONS:
+        await showPermissionsSettings();
         break;
       case SettingsChoice.VIEW_CONFIG:
         await handleViewConfig();
@@ -357,3 +373,143 @@ async function handleViewConfig(): Promise<void> {
     { type: 'input', name: 'continue', message: '按回车键继续...' },
   ]);
 }
+
+/**
+ * 显示权限配置菜单
+ */
+async function showPermissionsSettings(): Promise<void> {
+  while (true) {
+    showHeader();
+
+    const currentLevel = getCurrentPermissionLevel();
+    const currentLevelName = getPermissionLevelName(currentLevel);
+
+    console.log(createBoxTitle(`权限配置 [当前: ${currentLevelName}]`));
+    console.log();
+
+    const { choice } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'choice',
+        message: '请选择权限级别：',
+        choices: [
+          {
+            name: `默认（每次都确认）${currentLevel === PermissionLevel.DEFAULT ? theme.success(' ✓') : ''}`,
+            value: PermissionLevel.DEFAULT,
+          },
+          {
+            name: `中等权限（只确认删除和危险命令）${currentLevel === PermissionLevel.MODERATE ? theme.success(' ✓') : ''}`,
+            value: PermissionLevel.MODERATE,
+          },
+          {
+            name: `最大权限（只确认高危操作）${currentLevel === PermissionLevel.MAXIMUM ? theme.success(' ✓') : ''}`,
+            value: PermissionLevel.MAXIMUM,
+          },
+          new inquirer.Separator(),
+          {
+            name: `${theme.dim('<-')} 返回`,
+            value: '__back__',
+          },
+          {
+            name: `${theme.dim('X')}  退出`,
+            value: '__exit__',
+          },
+        ],
+      },
+    ]);
+
+    if (choice === '__back__') {
+      return;
+    }
+
+    if (choice === '__exit__') {
+      process.exit(0);
+    }
+
+    // 处理权限级别切换
+    await handlePermissionLevelChange(choice as PermissionLevel);
+  }
+}
+
+/**
+ * 处理权限级别切换
+ */
+async function handlePermissionLevelChange(
+  level: PermissionLevel,
+): Promise<void> {
+  const currentLevel = getCurrentPermissionLevel();
+
+  // 如果选择的是当前级别，不需要切换
+  if (level === currentLevel) {
+    showInfo('已经是当前权限级别');
+    console.log();
+    await inquirer.prompt([
+      { type: 'input', name: 'continue', message: '按回车键继续...' },
+    ]);
+    return;
+  }
+
+  // 如果不是默认级别，显示详细说明并确认
+  if (level !== PermissionLevel.DEFAULT) {
+    const confirmed = await showPermissionConfirmation(level);
+    if (!confirmed) {
+      return;
+    }
+  }
+
+  try {
+    // 应用权限配置
+    applyPermissionLevel(level);
+
+    const levelName = getPermissionLevelName(level);
+    showSuccess(`权限配置已更新为：${levelName}`);
+    showInfo(`配置文件：${SETTINGS_FILE}`);
+  } catch (error) {
+    showError(`保存失败: ${(error as Error).message}`);
+  }
+
+  console.log();
+  await inquirer.prompt([
+    { type: 'input', name: 'continue', message: '按回车键继续...' },
+  ]);
+}
+
+/**
+ * 显示权限切换确认
+ */
+async function showPermissionConfirmation(
+  level: PermissionLevel,
+): Promise<boolean> {
+  console.log();
+
+  const desc = getPermissionLevelDescription(level);
+
+  console.log(theme.warning(`你即将切换到「${desc.name}」模式`));
+  console.log();
+
+  // 显示自动允许的操作
+  console.log(theme.success('将自动允许的操作：'));
+  desc.autoAllow.forEach((item) => {
+    console.log(theme.success(`  ✓ ${item}`));
+  });
+  console.log();
+
+  // 显示仍需确认的操作
+  console.log(theme.warning('仍需确认的操作：'));
+  desc.needConfirm.forEach((item) => {
+    console.log(theme.warning(`  ⚠ ${item}`));
+  });
+  console.log();
+
+  const { confirm } = await inquirer.prompt([
+    {
+      type: 'confirm',
+      name: 'confirm',
+      message: '确定切换吗？',
+      default: false,
+    },
+  ]);
+
+  return confirm;
+}
+

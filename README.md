@@ -2,14 +2,14 @@
 
 > 🚀 A unified CLI tool to manage your Claude Code - from installation to configuration, marketplace to MCP servers.
 
-[![npm version](https://img.shields.io/npm/v/code-helper.svg)](https://www.npmjs.com/package/code-helper)
+[![npm version](https://img.shields.io/npm/v/@shi_zhen/code-helper.svg)](https://www.npmjs.com/package/@shi_zhen/code-helper)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Node.js Version](https://img.shields.io/node/v/code-helper.svg)](https://nodejs.org)
 
 ## 📦 Installation
 
 ```bash
-npm install -g code-helper
+npm install -g @shi_zhen/code-helper
 ```
 
 ## ✨ Features
@@ -28,11 +28,8 @@ npm install -g code-helper
 # Launch the interactive menu
 code-helper
 
-# Or use the alias
+# Or use the short alias
 ch
-
-# Or use the legacy alias
-maco
 ```
 
 ## 📚 Main Menu Options

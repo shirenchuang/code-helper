@@ -46,7 +46,7 @@ interface InstallMethod {
 const INSTALL_METHODS: InstallMethod[] = [
   {
     name: '官方脚本安装',
-    command: 'curl -fsSL https://claude.ai/install.sh | bash',
+    command: 'temp=$(mktemp) && trap "rm -f $temp" EXIT && curl -fsSL https://claude.ai/install.sh -o "$temp" && bash "$temp"',
     description: '需要代理或外网访问',
     platforms: ['darwin', 'linux'],
     recommended: true,
@@ -392,7 +392,8 @@ export async function showInstallMenu(): Promise<void> {
   if (proxyUrl) {
     // 如果是 curl 命令，直接在命令中添加代理参数
     if (finalCommand.includes('curl')) {
-      finalCommand = finalCommand.replace('curl ', `curl --proxy ${proxyUrl} `);
+      // 在所有 curl 后面添加代理参数（支持多个 curl）
+      finalCommand = finalCommand.replace(/curl\s+/g, `curl --proxy ${proxyUrl} `);
     } else {
       // 其他命令使用环境变量
       envVars = {

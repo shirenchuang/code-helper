@@ -1,6 +1,6 @@
 {
-  "name": "code-helper",
-  "version": "0.1.0",
+  "name": "@shi_zhen/code-helper",
+  "version": "0.1.2",
   "description": "Code Helper - A unified tool to manage your Claude Code",
   "repository": {
     "type": "git",
@@ -11,7 +11,6 @@
   "typings": "dist/index.d.ts",
   "bin": {
     "ch": "./bin/code-helper.js",
-    "maco": "./bin/code-helper.js",
     "code-helper": "./bin/code-helper.js"
   },
   "files": [

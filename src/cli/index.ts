@@ -4,10 +4,7 @@
 import { showMainMenu } from './menus/main';
 import { showHeader } from './ui';
 import { checkAndUpdate } from './utils/version';
-
-// 读取版本号
-// eslint-disable-next-line @typescript-eslint/no-var-requires
-const pkg = require('../../package.json');
+import pkg from '../../package.json';
 
 async function main() {
   try {
@@ -22,14 +19,14 @@ async function main() {
 
     // 测试更新功能
     if (args.includes('--test-update')) {
-      const { testUpdate } = require('./utils/version');
+      const { testUpdate } = await import('./utils/version');
       await testUpdate();
       process.exit(0);
     }
 
     // 启动 Web UI
     if (args.includes('ui')) {
-      const { launchWebUI } = require('./utils/webui');
+      const { launchWebUI } = await import('./utils/webui');
       await launchWebUI();
       process.exit(0);
     }

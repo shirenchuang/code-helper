@@ -32,66 +32,66 @@ export const PERMISSION_RULES = {
       'Grep(*)',
 
       // Git 常规操作
-      'Bash(git:status*)',
-      'Bash(git:add*)',
-      'Bash(git:commit*)',
-      'Bash(git:pull*)',
-      'Bash(git:branch*)',
-      'Bash(git:checkout*)',
-      'Bash(git:diff*)',
-      'Bash(git:log*)',
-      'Bash(git:clone*)',
-      'Bash(git:stash*)',
-      'Bash(git:show*)',
-      'Bash(git:fetch*)',
+      'Bash(git status*)',
+      'Bash(git add*)',
+      'Bash(git commit*)',
+      'Bash(git pull*)',
+      'Bash(git branch*)',
+      'Bash(git checkout*)',
+      'Bash(git diff*)',
+      'Bash(git log*)',
+      'Bash(git clone*)',
+      'Bash(git stash*)',
+      'Bash(git show*)',
+      'Bash(git fetch*)',
 
       // Node/NPM
-      'Bash(node:*)',
-      'Bash(npm:run*)',
-      'Bash(npm:test*)',
-      'Bash(npm:install*)',
-      'Bash(npx:*)',
+      'Bash(node *)',
+      'Bash(npm run*)',
+      'Bash(npm test*)',
+      'Bash(npm install*)',
+      'Bash(npx *)',
 
       // Python
-      'Bash(python:*)',
-      'Bash(python3:*)',
-      'Bash(pip:install*)',
-      'Bash(pip3:install*)',
+      'Bash(python *)',
+      'Bash(python3 *)',
+      'Bash(pip install*)',
+      'Bash(pip3 install*)',
 
       // 常用工具
-      'Bash(cat:*)',
-      'Bash(ls:*)',
-      'Bash(grep:*)',
-      'Bash(find:*)',
-      'Bash(curl:*)',
-      'Bash(wget:*)',
-      'Bash(echo:*)',
-      'Bash(mkdir:*)',
-      'Bash(cp:*)',
-      'Bash(mv:*)',
-      'Bash(touch:*)',
-      'Bash(pwd:*)',
-      'Bash(cd:*)',
+      'Bash(cat *)',
+      'Bash(ls *)',
+      'Bash(grep *)',
+      'Bash(find *)',
+      'Bash(curl *)',
+      'Bash(wget *)',
+      'Bash(echo *)',
+      'Bash(mkdir *)',
+      'Bash(cp *)',
+      'Bash(mv *)',
+      'Bash(touch *)',
+      'Bash(pwd*)',
+      'Bash(cd *)',
     ],
     deny: [
       // 高危操作
-      'Bash(rm:-rf*)',
-      'Bash(rm:*-rf*)',
-      'Bash(rm:*-r*-f*)',
-      'Bash(sudo:*)',
-      'Bash(git:push*--force*)',
-      'Bash(git:push*-f*)',
-      'Bash(chmod:*)',
-      'Bash(chown:*)',
+      'Bash(rm -rf*)',
+      'Bash(rm *-rf*)',
+      'Bash(rm *-r*-f*)',
+      'Bash(sudo *)',
+      'Bash(git push*--force*)',
+      'Bash(git push*-f*)',
+      'Bash(chmod *)',
+      'Bash(chown *)',
 
       // 反黑客操作
-      'Bash(nc:*-e*)', // 反向 shell
-      'Bash(bash:*-i*)', // 交互式 bash
+      'Bash(nc *-e*)', // 反向 shell
+      'Bash(bash *-i*)', // 交互式 bash
       'Bash(*>&*)', // 重定向到网络
       'Bash(*base64*-d*)', // 可疑的 base64 解码
-      'Bash(wget:*&&*)', // 下载并执行
-      'Bash(curl:*|*sh*)', // 管道执行
-      'Bash(curl:*|*bash*)',
+      'Bash(wget *&&*)', // 下载并执行
+      'Bash(curl *|*sh*)', // 管道执行
+      'Bash(curl *|*bash*)',
     ],
   },
 
@@ -106,56 +106,56 @@ export const PERMISSION_RULES = {
       'Grep(*)',
 
       // Git 所有操作（除了强制推送）
-      'Bash(git:*)',
+      'Bash(git *)',
 
       // Node/NPM
-      'Bash(node:*)',
-      'Bash(npm:*)',
-      'Bash(npx:*)',
+      'Bash(node *)',
+      'Bash(npm *)',
+      'Bash(npx *)',
 
       // Python
-      'Bash(python:*)',
-      'Bash(python3:*)',
-      'Bash(pip:*)',
-      'Bash(pip3:*)',
+      'Bash(python *)',
+      'Bash(python3 *)',
+      'Bash(pip *)',
+      'Bash(pip3 *)',
 
       // 常用工具
-      'Bash(cat:*)',
-      'Bash(ls:*)',
-      'Bash(grep:*)',
-      'Bash(find:*)',
-      'Bash(curl:*)',
-      'Bash(wget:*)',
-      'Bash(echo:*)',
-      'Bash(mkdir:*)',
-      'Bash(cp:*)',
-      'Bash(mv:*)',
-      'Bash(touch:*)',
-      'Bash(pwd:*)',
-      'Bash(cd:*)',
+      'Bash(cat *)',
+      'Bash(ls *)',
+      'Bash(grep *)',
+      'Bash(find *)',
+      'Bash(curl *)',
+      'Bash(wget *)',
+      'Bash(echo *)',
+      'Bash(mkdir *)',
+      'Bash(cp *)',
+      'Bash(mv *)',
+      'Bash(touch *)',
+      'Bash(pwd*)',
+      'Bash(cd *)',
 
       // 额外允许的操作
-      'Bash(rm:*)', // 允许删除，但不包括 rm -rf
+      'Bash(rm *)', // 允许删除，但不包括 rm -rf
     ],
     deny: [
       // 高危操作（需要确认）
-      'Bash(rm:-rf*)',
-      'Bash(rm:*-rf*)',
-      'Bash(rm:*-r*-f*)',
-      'Bash(sudo:*)',
-      'Bash(git:push*--force*)',
-      'Bash(git:push*-f*)',
-      'Bash(dd:*)',
-      'Bash(mkfs:*)',
+      'Bash(rm -rf*)',
+      'Bash(rm *-rf*)',
+      'Bash(rm *-r*-f*)',
+      'Bash(sudo *)',
+      'Bash(git push*--force*)',
+      'Bash(git push*-f*)',
+      'Bash(dd *)',
+      'Bash(mkfs *)',
 
       // 反黑客操作
-      'Bash(nc:*-e*)', // 反向 shell
-      'Bash(bash:*-i*)', // 交互式 bash
+      'Bash(nc *-e*)', // 反向 shell
+      'Bash(bash *-i*)', // 交互式 bash
       'Bash(*>&*)', // 重定向到网络
       'Bash(*base64*-d*)', // 可疑的 base64 解码
-      'Bash(wget:*&&*)', // 下载并执行
-      'Bash(curl:*|*sh*)', // 管道执行
-      'Bash(curl:*|*bash*)',
+      'Bash(wget *&&*)', // 下载并执行
+      'Bash(curl *|*sh*)', // 管道执行
+      'Bash(curl *|*bash*)',
     ],
   },
 };

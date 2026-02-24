@@ -123,7 +123,7 @@ export async function showMainMenu(): Promise<void> {
         await showPluginsMenu();
         break;
       case MainMenuChoice.WEBUI: {
-        const { launchWebUI } = require('../utils/webui');
+        const { launchWebUI } = await import('../utils/webui');
         await launchWebUI();
         break;
       }

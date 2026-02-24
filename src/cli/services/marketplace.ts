@@ -7,7 +7,6 @@ import os from 'os';
 import path from 'path';
 import {
   BUILTIN_DEFAULT_MARKETS,
-  CACHE_TTL,
   MARKETS_CONFIG_FILE,
 } from '../config/constants';
 import type {
@@ -100,7 +99,7 @@ export class MarketplaceService {
         }
       }
 
-      // 2. 尝试名称匹配（处理 macopowers vs macopowers-dev）
+      // 2. 尝试名称匹配
       if (marketName) {
         const baseMarketName = marketName.replace(/-dev$/, '');
         const baseInstalledName = m.name.replace(/-dev$/, '');
@@ -157,6 +156,44 @@ export class MarketplaceService {
       this.execClaude(`plugin marketplace add "${market.source}"`);
       return true;
     } catch (error: any) {
+      // 检测 HTTPS 认证失败
+      if (
+        error.message.includes('HTTPS authentication failed') ||
+        error.message.includes('terminal prompts disabled') ||
+        error.message.includes('could not read Username')
+      ) {
+        throw new Error(`❌ 添加市场失败：Git HTTPS 认证失败
+
+📋 问题原因：
+   仓库需要 HTTPS 认证，但终端提示已被禁用
+
+💡 解决方案（请选择其中一种）：
+
+方案 1：配置 Git 凭证助手（推荐）
+   $ git config --global credential.helper store
+   然后手动克隆一次该仓库，系统会保存凭证：
+   $ git clone ${market.source}
+
+方案 2：使用 SSH URL 格式
+   将 HTTPS URL:
+   ${market.source}
+
+   改为 SSH 格式，例如：
+   git@github.com:org/repo.git
+
+方案 3：使用 GitHub CLI（适用于 GitHub）
+   $ gh auth login
+
+方案 4：配置 Git 认证文件
+   在 ~/.netrc 文件中添加认证信息：
+   machine github.com (或其他域名)
+   login your-username
+   password your-token
+
+提示：配置完成后，请重新运行安装命令`);
+      }
+
+      // 市场已存在
       if (
         error.message.includes('already exists') ||
         error.message.includes('already configured') ||
@@ -164,6 +201,7 @@ export class MarketplaceService {
       ) {
         return true; // 已存在，视为成功
       }
+
       throw error;
     }
   }

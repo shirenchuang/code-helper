@@ -17,7 +17,6 @@ import {
 import { readClaudeSettings, writeClaudeSettings } from '../utils/config';
 import {
   PermissionLevel,
-  PERMISSION_DESCRIPTIONS,
   getCurrentPermissionLevel,
   applyPermissionLevel,
   getPermissionLevelName,

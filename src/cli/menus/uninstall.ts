@@ -221,14 +221,18 @@ async function handleCompleteUninstall(): Promise<void> {
       await executeCommand(
         'npm uninstall -g @anthropic-ai/claude-code 2>/dev/null || true',
       );
-    } catch {}
+    } catch {
+      // 忽略卸载错误，继续清理其他文件
+    }
 
     if (platform.isMac) {
       try {
         await executeCommand(
           'brew uninstall --cask claude 2>/dev/null || true',
         );
-      } catch {}
+      } catch {
+        // 忽略 Homebrew 卸载错误
+      }
     }
 
     // 删除二进制文件
@@ -242,7 +246,9 @@ async function handleCompleteUninstall(): Promise<void> {
       if (fs.existsSync(binPath)) {
         try {
           fs.unlinkSync(binPath);
-        } catch {}
+        } catch {
+          // 忽略文件删除错误（可能没有权限）
+        }
       }
     }
 

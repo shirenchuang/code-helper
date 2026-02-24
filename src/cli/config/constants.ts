@@ -38,10 +38,10 @@ export const CACHE_TTL = 6 * 60 * 60 * 1000;
  */
 export const BUILTIN_DEFAULT_MARKETS: Market[] = [
   {
-    name: 'macopowers',
-    source: 'https://github.com/macopowers-dev/macopowers.git',
-    description: 'MacoPowers Official Plugin Marketplace',
-    category: 'official',
+    name: 'superpowers',
+    source: 'https://github.com/obra/superpowers.git',
+    description: 'Superpowers - Open Source Claude Code Skills',
+    category: 'community',
     recommended: true,
     default: true,
   },

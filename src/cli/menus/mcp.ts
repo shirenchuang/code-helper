@@ -361,6 +361,7 @@ async function handleUninstallAll(servers: McpServer[]): Promise<void> {
 async function handleInstallOne(server: McpServer): Promise<void> {
   console.log();
 
+  // eslint-disable-next-line prefer-const
   let userEnv: Record<string, string> = {};
 
   // 检查是否需要 API Key

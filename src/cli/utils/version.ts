@@ -3,12 +3,11 @@
  */
 import chalk from 'chalk';
 import ora from 'ora';
+import os from 'os';
+import path from 'path';
+import fs from 'fs';
 import { executeCommand, executeCommandQuiet } from './exec';
-
-// 缓存文件路径（避免频繁检查）
-const os = require('os');
-const path = require('path');
-const fs = require('fs');
+import pkg from '../../../package.json';
 
 const CACHE_DIR = path.join(os.homedir(), '.code-helper');
 const CACHE_FILE = path.join(CACHE_DIR, 'version-check.json');
@@ -23,7 +22,6 @@ interface VersionCache {
  * 获取本地版本号
  */
 function getLocalVersion(): string {
-  const pkg = require('../../../package.json');
   return pkg.version;
 }
 

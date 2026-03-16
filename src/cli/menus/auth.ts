@@ -47,6 +47,15 @@ export async function showAuthMenu(): Promise<void> {
       console.log(
         `${theme.dim('  API Key:')} ${maskApiKey(currentProfile.apiKey)}`,
       );
+      if (currentProfile.haikuModel) {
+        console.log(`${theme.dim('  Haiku Model:')} ${currentProfile.haikuModel}`);
+      }
+      if (currentProfile.sonnetModel) {
+        console.log(`${theme.dim('  Sonnet Model:')} ${currentProfile.sonnetModel}`);
+      }
+      if (currentProfile.opusModel) {
+        console.log(`${theme.dim('  Opus Model:')} ${currentProfile.opusModel}`);
+      }
       console.log();
     }
 
@@ -434,10 +443,56 @@ async function handleManualAuth(): Promise<void> {
     },
   ]);
 
-  // 验证 API Key
+  // 询问是否需要配置模型映射
+  let haikuModel: string | undefined;
+  let sonnetModel: string | undefined;
+  let opusModel: string | undefined;
+
+  const { configModels } = await inquirer.prompt([
+    {
+      type: 'confirm',
+      name: 'configModels',
+      message: '是否需要配置模型映射？（用于 ZenMux 等需要自定义模型的平台）',
+      default: false,
+    },
+  ]);
+
+  if (configModels) {
+    console.log();
+    console.log(theme.dim('请输入各模型的映射名称（直接回车跳过）：'));
+    console.log();
+
+    const modelAnswers = await inquirer.prompt([
+      {
+        type: 'input',
+        name: 'haikuModel',
+        message: 'ANTHROPIC_DEFAULT_HAIKU_MODEL（快速模型）:',
+        default: '',
+      },
+      {
+        type: 'input',
+        name: 'sonnetModel',
+        message: 'ANTHROPIC_DEFAULT_SONNET_MODEL（均衡模型）:',
+        default: '',
+      },
+      {
+        type: 'input',
+        name: 'opusModel',
+        message: 'ANTHROPIC_DEFAULT_OPUS_MODEL（最强模型）:',
+        default: '',
+      },
+    ]);
+
+    if (modelAnswers.haikuModel?.trim()) haikuModel = modelAnswers.haikuModel.trim();
+    if (modelAnswers.sonnetModel?.trim()) sonnetModel = modelAnswers.sonnetModel.trim();
+    if (modelAnswers.opusModel?.trim()) opusModel = modelAnswers.opusModel.trim();
+  }
+
+  // 验证 API Key（使用用户配置的模型名，优先 sonnet > haiku > opus）
+  const verifyModel = sonnetModel || haikuModel || opusModel;
   console.log();
   const spinner = ora('正在验证 API Key...').start();
-  const verification = await verifyApiKey(baseUrl.trim(), apiKey.trim());
+  const verification = await verifyApiKey(baseUrl.trim(), apiKey.trim(), verifyModel);
 
   if (!verification.valid) {
     spinner.fail('API Key 验证失败');
@@ -455,6 +510,9 @@ async function handleManualAuth(): Promise<void> {
     if (timeout && timeout.trim()) {
       options.timeout = timeout.trim();
     }
+    if (haikuModel) options.haikuModel = haikuModel;
+    if (sonnetModel) options.sonnetModel = sonnetModel;
+    if (opusModel) options.opusModel = opusModel;
 
     await saveApiConfig(baseUrl.trim(), apiKey.trim(), options);
 
@@ -464,13 +522,16 @@ async function handleManualAuth(): Promise<void> {
     // 显示配置内容
     displaySavedConfig();
 
-    // 询问是否保存配置（包含 timeout）
+    // 询问是否保存配置（包含 timeout 和模型映射）
     await askToSaveProfile(
       '自定义配置',
       baseUrl.trim(),
       apiKey.trim(),
       undefined,
       timeout && timeout.trim() ? timeout.trim() : undefined,
+      haikuModel,
+      sonnetModel,
+      opusModel,
     );
   } catch (error) {
     console.log();
@@ -488,6 +549,9 @@ async function askToSaveProfile(
   apiKey: string,
   model?: string,
   timeout?: string,
+  haikuModel?: string,
+  sonnetModel?: string,
+  opusModel?: string,
 ): Promise<void> {
   console.log();
   const { save } = await inquirer.prompt([
@@ -521,6 +585,9 @@ async function askToSaveProfile(
       apiKey,
       model,
       timeout,
+      haikuModel,
+      sonnetModel,
+      opusModel,
     });
 
     // 设置为当前配置

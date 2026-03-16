@@ -248,6 +248,9 @@ export interface ApiProfile {
   apiKey: string; // API Key
   model?: string; // 默认模型（可选，仅矽塔需要）
   timeout?: string; // API 超时时间（可选，智谱需要）
+  haikuModel?: string; // 自定义 Haiku 模型映射
+  sonnetModel?: string; // 自定义 Sonnet 模型映射
+  opusModel?: string; // 自定义 Opus 模型映射
   description?: string; // 描述（可选）
   createdAt: string; // 创建时间
   updatedAt: string; // 更新时间
@@ -415,6 +418,17 @@ export function switchProfile(id: string): boolean {
   // 如果配置了超时时间（智谱需要）
   if (profile.timeout) {
     settings.env.API_TIMEOUT_MS = profile.timeout;
+  }
+
+  // 如果配置了自定义模型映射（ZenMux 等第三方平台需要）
+  if (profile.haikuModel) {
+    settings.env.ANTHROPIC_DEFAULT_HAIKU_MODEL = profile.haikuModel;
+  }
+  if (profile.sonnetModel) {
+    settings.env.ANTHROPIC_DEFAULT_SONNET_MODEL = profile.sonnetModel;
+  }
+  if (profile.opusModel) {
+    settings.env.ANTHROPIC_DEFAULT_OPUS_MODEL = profile.opusModel;
   }
 
   writeClaudeSettings(settings);

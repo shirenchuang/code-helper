@@ -13,6 +13,7 @@ import https from 'https';
 export async function verifyApiKey(
   baseUrl: string,
   apiKey: string,
+  model?: string,
 ): Promise<{ valid: boolean; error?: string }> {
   return new Promise((resolve) => {
     try {
@@ -20,9 +21,9 @@ export async function verifyApiKey(
       const isHttps = url.protocol === 'https:';
       const client = isHttps ? https : http;
 
-      // 构建一个最小的测试请求
+      // 构建一个最小的测试请求，优先使用用户指定的模型名
       const testPayload = JSON.stringify({
-        model: 'claude-3-5-sonnet-20241022',
+        model: model || 'claude-3-5-sonnet-20241022',
         max_tokens: 1,
         messages: [{ role: 'user', content: 'test' }],
       });
